@@ -35,6 +35,11 @@ app.use('*', (req, res, next) => {
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`Server running in production-ready mode on port ${PORT}`);
-});
+// Bypasses app.listen in Vercel serverless environment (where port is managed dynamically)
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Server running in production-ready mode on port ${PORT}`);
+  });
+}
+
+module.exports = app;
